@@ -12,6 +12,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
+
+import static com.deusleyDev.apiOficina.util.NormalizarEmail.normalizarEmail;
 
 @Service
 @RequiredArgsConstructor
@@ -27,6 +30,7 @@ public class ClienteServiceImpl implements ClienteService {
     public ClienteResponse create(ClienteRequest clienteRequest) {
 
         var cliente = clienteMapper.toEntity(clienteRequest);
+        cliente.setEmail(normalizarEmail(cliente.getEmail()));
         var clienteCreated = clienteRepository.save(cliente);
         var response = clienteMapper.toResponse(clienteCreated);
 
@@ -52,12 +56,12 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public ClienteResponse update(Long id, ClienteRequest clienteRequest) {
-
+        var emailNormalizado = normalizarEmail(clienteRequest.email());
         var cliente  =  clienteRepository.findById(id)
                 .orElseThrow(()-> new ClienteNotFoundException("Erro ao atualizar, cliente não encontrado!"));
         cliente.setNome(clienteRequest.nome());
         cliente.setTelefone(clienteRequest.telefone());
-        cliente.setEmail(clienteRequest.email());
+        cliente.setEmail( emailNormalizado);
 
         var clienteAtualizado = clienteRepository.save(cliente);
 
@@ -76,4 +80,5 @@ public class ClienteServiceImpl implements ClienteService {
         clienteRepository.delete(cliente);
 
     }
+
 }

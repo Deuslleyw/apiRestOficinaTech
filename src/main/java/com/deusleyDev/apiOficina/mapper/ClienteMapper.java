@@ -3,6 +3,7 @@ package com.deusleyDev.apiOficina.mapper;
 import com.deusleyDev.apiOficina.Dto.cliente.ClienteRequest;
 import com.deusleyDev.apiOficina.Dto.cliente.ClienteResponse;
 import com.deusleyDev.apiOficina.domain.Cliente;
+import com.deusleyDev.apiOficina.util.NormalizarEmail;
 import org.mapstruct.Mapper;
 import org.mapstruct.Named;
 

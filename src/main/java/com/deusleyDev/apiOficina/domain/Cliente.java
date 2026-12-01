@@ -8,6 +8,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Locale;
+
 @Entity
 @Data
 @AllArgsConstructor
@@ -23,4 +25,8 @@ public class Cliente {
     private String telefone;
     private String email;
     private String cpf;
-}
+
+
+
+    }
+
