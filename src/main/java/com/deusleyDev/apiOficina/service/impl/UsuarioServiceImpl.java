@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import static com.deusleyDev.apiOficina.util.NormalizarEmail.normalizarEmail;
+
 @Service
 @RequiredArgsConstructor
 public class UsuarioServiceImpl implements UsuarioService {
@@ -24,10 +26,12 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public UsuarioResponse create(UsuarioRequest usuarioRequest) {
 
-        if (usuarioRepository.findByEmail(usuarioRequest.email()).isPresent()) {
+        var emailNormalizado = normalizarEmail(usuarioRequest.email());
+        if (usuarioRepository.findByEmail(emailNormalizado).isPresent()) {
             throw new DataIntegrityViolationException("Email já cadastrado: " + usuarioRequest.email());
         }
         var usuario = usuarioMapper.toEntity(usuarioRequest);
+        usuario.setEmail(emailNormalizado);
         usuario.setSenha(passwordEncoder.encode(usuarioRequest.senha()));
         var usuarioSalvo = usuarioRepository.save(usuario);
         return usuarioMapper.toResponse(usuarioSalvo);
